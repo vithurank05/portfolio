@@ -4,22 +4,63 @@
   <head>
     <meta charset="UTF-8" />
 
-    <!-- Website favicon -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
 
-    <!-- Responsive design -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Personal portfolio of Vithuran Kankatharan, Computer Science student and developer."
+    />
 
-    <!-- Website metadata -->
-    <meta name="description" content="Personal portfolio of Vithuran Kankatharan, Computer Science student and developer." />
-    <meta name="author" content="Vithuran Kankatharan" />
+    <meta
+      name="author"
+      content="Vithuran Kankatharan"
+    />
 
-    <!-- Browser tab title -->
-    <title>Vithuran Kankatharan | Developer Portfolio</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/favicon.svg"
+    />
+
+    <title>
+      Vithuran Kankatharan | Developer Portfolio
+    </title>
+
+    <!-- Apply the saved theme before React loads -->
+    <script>
+      (function () {
+        let savedTheme = "system";
+
+        try {
+          savedTheme =
+            localStorage.getItem("portfolio-theme") ||
+            "system";
+        } catch {
+          // Continue if browser storage is unavailable
+        }
+
+        const systemPrefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)"
+        ).matches;
+
+        const isDark =
+          savedTheme === "dark" ||
+          (savedTheme !== "light" && systemPrefersDark);
+
+        document.documentElement.classList.toggle(
+          "dark",
+          isDark
+        );
+      })();
+    </script>
   </head>
 
   <body>
     <div id="root"></div>
+
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

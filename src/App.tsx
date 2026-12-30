@@ -1,40 +1,64 @@
 
+import { Navbar } from "./components/Navbar";
+import { Hero } from "./sections/Hero";
+import { navigationItems } from "./data/navigation";
+import { profile } from "./data/profile";
+
 function App() {
   return (
-    // Main portfolio container
-    <main className="min-h-screen flex flex-col items-center justify-center bg-slate-950 text-white px-6">
+    <div className="min-h-screen bg-background text-foreground transition-colors duration-300">
 
-      {/* Introduction */}
-      <p className="text-indigo-400 text-sm font-semibold tracking-widest uppercase mb-4">
-        Hello, World! I'm
-      </p>
-
-      {/* Full name */}
-      <h1 className="text-4xl md:text-6xl font-bold text-center">
-        Vithuran Kankatharan
-      </h1>
-
-      {/* Professional title */}
-      <h2 className="text-xl md:text-2xl text-slate-400 mt-4 text-center">
-        Computer Science Student & Developer
-      </h2>
-
-      {/* Short introduction */}
-      <p className="text-slate-400 mt-6 text-center max-w-xl">
-        Passionate about software development, technology,
-        and building meaningful digital experiences.
-      </p>
-
-      {/* Temporary portfolio button */}
-      <button
-        type="button"
-        className="mt-8 px-6 py-3 bg-indigo-600 hover:bg-indigo-500 rounded-lg font-medium transition-colors"
+      {/* Accessibility: skip navigation */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-3 focus:font-semibold focus:text-white dark:focus:text-background"
       >
-        Explore My Portfolio
-      </button>
+        Skip to main content
+      </a>
 
-    </main>
-  )
+      {/* Main navigation */}
+      <Navbar />
+
+      {/* Main website content */}
+      <main id="main-content" tabIndex={-1}>
+
+        {/* Permanent hero section */}
+        <Hero />
+
+        {/* Temporary portfolio sections */}
+        {navigationItems.slice(1).map((item, index) => (
+          <section
+            key={item.id}
+            id={item.id}
+            className={`flex min-h-screen flex-col items-center justify-center border-t border-border px-6 py-20 text-center ${
+              index % 2 === 0
+                ? "bg-surface"
+                : "bg-background"
+            }`}
+          >
+            <p className="mb-4 font-mono text-sm text-accent">
+              SECTION {String(index + 2).padStart(2, "0")}
+            </p>
+
+            <h2 className="text-3xl font-bold tracking-tight md:text-5xl">
+              {item.label}
+            </h2>
+
+            <p className="mt-4 text-muted">
+              Content coming in an upcoming development phase.
+            </p>
+          </section>
+        ))}
+
+      </main>
+
+      {/* Temporary footer */}
+      <footer className="border-t border-border px-6 py-8 text-center text-sm text-muted">
+        © {new Date().getFullYear()} {profile.fullName}
+      </footer>
+
+    </div>
+  );
 }
 
-export default App
+export default App;
