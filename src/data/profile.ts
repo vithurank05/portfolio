@@ -1,5 +1,6 @@
 
- // Centralized portfolio profile information
+// Centralized portfolio profile information
+
 export const profile = {
   firstName: "Vithuran",
   lastName: "Kankatharan",
@@ -10,15 +11,18 @@ export const profile = {
 
   education: {
     university: "Ontario Tech University",
-    program: "Bachelor of Science in Computer Science",
+    program: "Bachelor of Science (Honours) in Computer Science",
+    startYear: 2023,
+    expectedGraduationYear: 2028,
+    location: "Oshawa, Ontario, Canada",
   },
 
   description:
-    "Computer Science student at Ontario Tech University, passionate about building reliable, intuitive, and meaningful software solutions.",
+    "Computer Science student at Ontario Tech University passionate about technology, innovation, and problem-solving. Exploring diverse areas of computing through practical projects, research, and continuous learning.",
 
   availability: {
     isAvailable: true,
-    message: "Open to Summer 2027 opportunities",
+    message: "Open to Summer 2027, Fall 2027 & Winter 2028 opportunities",
   },
 
   social: {

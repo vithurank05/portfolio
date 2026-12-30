@@ -49,7 +49,7 @@ export function Hero() {
 
   return (
     <section
-      id="about"
+      id="home"
       aria-labelledby="hero-heading"
       className="relative isolate flex min-h-[calc(100svh-5rem)] flex-col justify-center overflow-hidden"
     >
@@ -181,10 +181,10 @@ export function Hero() {
         </motion.div>
       </div>
 
-      {/* Scroll indicator */}
+      {/* Scroll indicator — navigates to About Me */}
       <a
-        href="#education"
-        aria-label="Scroll to education section"
+        href="#about"
+        aria-label="Scroll to About Me section"
         className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-muted transition-colors hover:text-accent"
       >
         <span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-widest">

@@ -1,8 +1,16 @@
 
 import { Navbar } from "./components/Navbar";
+
 import { Hero } from "./sections/Hero";
+import { About } from "./sections/About";
+import { Education } from "./sections/Education";
+import { Experience } from "./sections/Experience";
+
 import { navigationItems } from "./data/navigation";
 import { profile } from "./data/profile";
+
+// Calculate the copyright year outside React rendering
+const currentYear = new Date().getFullYear();
 
 function App() {
   return (
@@ -19,14 +27,23 @@ function App() {
       {/* Main navigation */}
       <Navbar />
 
-      {/* Main website content */}
+      {/* Main portfolio content */}
       <main id="main-content" tabIndex={-1}>
 
-        {/* Permanent hero section */}
+        {/* Hero section */}
         <Hero />
 
+        {/* About Me section */}
+        <About />
+
+        {/* Education section */}
+        <Education />
+
+        {/* Experience section */}
+        <Experience />
+
         {/* Temporary portfolio sections */}
-        {navigationItems.slice(1).map((item, index) => (
+        {navigationItems.slice(3).map((item, index) => (
           <section
             key={item.id}
             id={item.id}
@@ -37,7 +54,7 @@ function App() {
             }`}
           >
             <p className="mb-4 font-mono text-sm text-accent">
-              SECTION {String(index + 2).padStart(2, "0")}
+              SECTION {String(index + 4).padStart(2, "0")}
             </p>
 
             <h2 className="text-3xl font-bold tracking-tight md:text-5xl">
@@ -52,9 +69,9 @@ function App() {
 
       </main>
 
-      {/* Temporary footer */}
+      {/* Portfolio footer */}
       <footer className="border-t border-border px-6 py-8 text-center text-sm text-muted">
-        © {new Date().getFullYear()} {profile.fullName}
+        © {currentYear} {profile.fullName}
       </footer>
 
     </div>

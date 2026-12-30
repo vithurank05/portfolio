@@ -67,7 +67,7 @@ export function Navbar() {
 
         {/* Personal branding */}
         <a
-          href="#about"
+          href="#home"
           aria-label="Vithuran Kankatharan — Home"
           onClick={() => setIsMenuOpen(false)}
           className="shrink-0 text-2xl font-bold tracking-tight text-accent transition-colors hover:text-accent-hover"
