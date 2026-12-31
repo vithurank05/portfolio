@@ -1,4 +1,6 @@
 
+import { projectStatistics } from "./projects";
+
 export type InterestIcon =
   | "code"
   | "cloud"
@@ -74,7 +76,7 @@ export const technicalInterests: TechnicalInterest[] = [
 export const aboutStatistics: AboutStatistic[] = [
   {
     id: "projects",
-    value: "10",
+    value: String(projectStatistics.total),
     label: "Portfolio Projects",
   },
   {
